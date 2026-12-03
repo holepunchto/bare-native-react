@@ -68,6 +68,7 @@ interface ImageProps extends ElementProps<native.Image, native.StyleSheet.ImageS
 interface TextInputProps extends ElementProps<native.TextInput, native.StyleSheet.TextInputStyle> {
   value?: string | null
   placeholder?: string | null
+  placeholderTextColor?: native.StyleSheet.Color | null
   editable?: boolean
   selection?: { start: number; end?: number } | null
   keyboardType?: native.TextInput.KeyboardType | null
@@ -282,6 +283,18 @@ declare namespace render {
 
   /** The window the calling component was rendered into. Throws outside a tree from `render`. */
   export function useWindow(): native.Window
+
+  /** The color scheme of the system, which renders the calling component again as it changes. */
+  export function useColorScheme(): native.Appearance.ColorScheme
+
+  /** The size of the window, which renders the calling component again as it changes. */
+  export function useWindowDimensions(): native.Dimensions.ScaledSize
+
+  /**
+   * The height of the software keyboard and whether it is visible, which renders the calling
+   * component again as it changes.
+   */
+  export function useKeyboard(): { height: number; visible: boolean }
 
   /**
    * Render `children` into `target` while they stay part of the tree they were rendered from. A

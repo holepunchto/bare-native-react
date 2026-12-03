@@ -98,7 +98,7 @@ Draws the image file at the path in `source`. Reports `onLoad` with the natural 
 
 #### `<text-input>`
 
-An editable text field. Takes `value`, `placeholder`, `editable` and `selection`, as well as the keyboard hints `keyboardType`, `returnKeyType`, `autoCapitalize` and `autoCorrect`, which are ignored on platforms that don't support them.
+An editable text field. Takes `value`, `placeholder`, `placeholderTextColor`, `editable` and `selection`, as well as the keyboard hints `keyboardType`, `returnKeyType`, `autoCapitalize` and `autoCorrect`, which are ignored on platforms that don't support them.
 
 Reports `onChange` with the text, `onSelectionChange` with `{ start, end }`, `onKeyPress` with `{ text, start, end }`, `onSubmit` with the text when Return is pressed in a single line field, and `onFocus` and `onBlur`. Call `focus()` and `blur()` on a ref to move focus.
 
@@ -184,6 +184,20 @@ Sections are rendered as one flat list with a single window. Headers aren't stic
 #### `VirtualizedList`
 
 The base for the two lists above, for data that isn't an array. Takes `getItem` and `getItemCount` instead of `data`.
+
+## Hooks
+
+#### `useColorScheme()`
+
+Returns the color scheme of the system, `light` or `dark`, and renders the calling component again when it changes, such as when the system switches or `Appearance.setColorScheme()` is called.
+
+#### `useWindowDimensions()`
+
+Returns the size of the window, as `Dimensions.get('window')` does, and renders the calling component again when it changes, such as when the window is resized or the device is rotated.
+
+#### `useKeyboard()`
+
+Returns `{ height, visible }` for the software keyboard, as `Keyboard.height` and `Keyboard.isVisible()` do, and renders the calling component again when it changes, such as to keep content clear of the keyboard as it shows and hides.
 
 ## React DevTools
 

@@ -118,6 +118,12 @@ exports.Clipboard = bare.Clipboard
 exports.Dimensions = bare.Dimensions
 exports.Keyboard = bare.Keyboard
 
+const hooks = require('./lib/hooks')
+
+exports.useColorScheme = hooks.useColorScheme
+exports.useWindowDimensions = hooks.useWindowDimensions
+exports.useKeyboard = hooks.useKeyboard
+
 exports.FlatList = require('./lib/flat-list')
 exports.SectionList = require('./lib/section-list')
 exports.VirtualizedList = require('./lib/virtualized-list')

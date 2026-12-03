@@ -55,20 +55,15 @@ exports.near = function near(t, actual, expected, message) {
   else t.deepStrictEqual(actual, expected, message)
 }
 
-// A pointer that presses nodes at points in the units the tree is laid out in.
-// Android's views take pixels rather than dp.
 exports.pointer = function pointer(t) {
   const pointer = new Pointer()
-  const scale = Bare.platform === 'android' ? Dimensions.get('window').scale : 1
 
   t.teardown(() => pointer.destroy())
 
-  const at = (value) => (value === undefined ? undefined : value * scale)
-
   return {
-    down: (node, x, y) => pointer.down(node.native, at(x), at(y)),
-    move: (node, x, y) => pointer.move(node.native, at(x), at(y)),
+    down: (node, x, y) => pointer.down(node.native, x, y),
+    move: (node, x, y) => pointer.move(node.native, x, y),
     up: () => pointer.up(),
-    tap: (node, x, y) => pointer.tap(node.native, at(x), at(y))
+    tap: (node, x, y) => pointer.tap(node.native, x, y)
   }
 }
