@@ -21,4 +21,8 @@ interface DevTools {
  */
 declare function devtools(refresh: Refresh | null, opts?: DevToolsOptions): DevTools
 
+declare namespace devtools {
+  export { type DevTools, type DevToolsOptions }
+}
+
 export = devtools
