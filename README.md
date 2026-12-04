@@ -199,6 +199,19 @@ Returns the size of the window, as `Dimensions.get('window')` does, and renders 
 
 Returns `{ height, visible }` for the software keyboard, as `Keyboard.height` and `Keyboard.isVisible()` do, and renders the calling component again when it changes, such as to keep content clear of the keyboard as it shows and hides.
 
+## React Refresh
+
+A <https://github.com/holepunchto/bare-refresh> development build can refresh components in place as their modules change, keeping their state. Preload `bare-native-react/refresh`, so that it runs inside the application before the renderer loads:
+
+```js
+loop({
+  // ...
+  preload: ['bare-native-react/refresh']
+})
+```
+
+A module whose every export is a component is refreshed in place. A component whose hooks change between edits is mounted again, losing its state.
+
 ## React DevTools
 
 A development build can connect to the standalone React DevTools app, which shows the component tree and lets you inspect and edit props, state and hooks. Hovering a component in DevTools highlights it in the application, and the element picker selects the component under the next press. Attach `bare-native-react/devtools` to the host of a <https://github.com/holepunchto/bare-refresh> development build:
@@ -254,7 +267,7 @@ window.show()
 
 ## Notes
 
-React reads `process.env.NODE_ENV` when loaded to select its build, but Bare has no `process` global. Applications must define one before requiring React, as in the entry point above. Requiring this module without it throws an error.
+React reads `process.env.NODE_ENV` when loaded to select its build, but Bare has no `process` global. Applications must define one before requiring React, as in the entry point above, or replace `process.env.NODE_ENV` with a literal as they are built, such as with the `defines` option of <https://github.com/holepunchto/bare-bundle-compress>. Requiring this module with neither throws an error.
 
 If `NODE_ENV` is unset, React uses its development build with warnings enabled. Set it to `production` for release builds.
 
