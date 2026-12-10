@@ -57,7 +57,7 @@ interface TextProps extends ElementProps<native.Text, native.StyleSheet.TextStyl
 }
 
 interface ImageProps extends ElementProps<native.Image, native.StyleSheet.ImageStyle> {
-  /** The path of the image file. */
+  /** The path or `file:` URL of the image file, such as from `import.meta.asset()`. */
   source?: string | null
   /** Called with the intrinsic size of the image once it has been decoded. */
   onLoad?: (size: Size) => void

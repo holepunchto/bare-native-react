@@ -94,7 +94,7 @@ Takes a single string or number child. Text is measured by the platform text eng
 
 #### `<image>`
 
-Draws the image file at the path in `source`. Reports `onLoad` with the natural size of the image once decoded, and `onError` if decoding fails. The `resizeMode` style sets how the image fills its box, one of `cover`, `contain`, `stretch` or `center`. The `tintColor` style recolors the image on macOS, iOS and Android.
+Draws the image file at the path or `file:` URL in `source`, such as one from `import.meta.asset()`. Reports `onLoad` with the natural size of the image once decoded, and `onError` if decoding fails. The `resizeMode` style sets how the image fills its box, one of `cover`, `contain`, `stretch` or `center`. The `tintColor` style recolors the image on macOS, iOS and Android.
 
 #### `<text-input>`
 
