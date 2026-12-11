@@ -4,7 +4,7 @@ const native = require('bare-native')
 const render = require('..')
 const { afterAnimationFrame, mount, near, pointer, update } = require('./helpers')
 
-const { Pressable, View, createPortal, useWindow } = render
+const { Pressable, TextInput, View, createPortal, useWindow } = render
 
 test('a tree is rendered into the window and taken down when it is unmounted', async (t) => {
   const ref = createRef()
@@ -198,6 +198,18 @@ test('an anchored element is placed beside the element its ref points at', async
   await afterAnimationFrame()
 
   near(t, tip.current.measure(), { x: 70, y: 84, width: 40, height: 20 }, 'and as it moves')
+})
+
+test('an input draws the focus indicator of the platform unless told not to', async (t) => {
+  const ref = createRef()
+
+  await mount(t, h(TextInput, { ref, focusRing: false }))
+
+  t.strictEqual(ref.current.focusRing, false, 'not drawn')
+
+  await update(h(TextInput, { ref }))
+
+  t.strictEqual(ref.current.focusRing, true, 'drawn again')
 })
 
 test('a pressable passes its ref to its view', async (t) => {
