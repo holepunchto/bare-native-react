@@ -98,7 +98,7 @@ Draws the image file at the path or `file:` URL in `source`, such as one from `i
 
 #### `<text-input>`
 
-An editable text field. Takes `value`, `placeholder`, `placeholderTextColor`, `editable` and `selection`, as well as the keyboard hints `keyboardType`, `returnKeyType`, `autoCapitalize` and `autoCorrect`, which are ignored on platforms that don't support them.
+An editable text field. Takes `value`, `placeholder`, `placeholderTextColor`, `editable` and `selection`, as well as the keyboard hints `keyboardType`, `returnKeyType`, `autoCapitalize` and `autoCorrect`, which are ignored on platforms that don't support them. `focusRing={false}` stops the platform drawing its focus indicator, such as for an input with a focus style of its own.
 
 Reports `onChange` with the text, `onSelectionChange` with `{ start, end }`, `onKeyPress` with `{ text, start, end }`, `onSubmit` with the text when Return is pressed in a single line field, and `onFocus` and `onBlur`. Call `focus()` and `blur()` on a ref to move focus.
 
@@ -112,9 +112,13 @@ Lays out its children at their natural size along the scroll axis and shows a sc
 
 Reports `onScroll` with the new offset. Read and write `contentOffset` on a ref to get and set it.
 
+`scrollOrigin="end"` starts the view at the end of its content and measures the offset from there. Content shorter than the viewport sits at its end.
+
+As the content changes, a view at offset zero stays there, and a view scrolled away keeps what it shows in place, as CSS scroll anchoring does.
+
 #### `<switch>`
 
-An on/off toggle at the platform's native size. `value` sets whether it is on and `enabled` whether it can be toggled. Reports `onChange` with the new value when the user toggles it, but not when `value` changes.
+An on/off toggle at the platform's native size. `value` sets whether it is on, `enabled` whether it can be toggled, and `focusRing` whether the platform draws its focus indicator. Reports `onChange` with the new value when the user toggles it, but not when `value` changes.
 
 #### `<activity-indicator>`
 
@@ -162,6 +166,7 @@ Only renders the items near the viewport and uses spacers for the rest, so the a
 Takes `data`, `renderItem` and `keyExtractor`, which defaults to the item `key`, then `id`, then index. Also takes:
 
 - `horizontal`, `numColumns` and `columnWrapperStyle`
+- `inverted`, for a chat and the like
 - `initialNumToRender`
 - `windowSize`, measured in viewports
 - `onEndReached` and `onEndReachedThreshold`
@@ -174,6 +179,8 @@ Takes `data`, `renderItem` and `keyExtractor`, which defaults to the item `key`,
 Use `ItemSeparatorComponent` for spacing between items, not `gap`. The list doesn't account for `gap` when computing offsets.
 
 A ref provides `scrollToOffset()`, `scrollToIndex()`, `scrollToEnd()` and `view`, the underlying scroll view.
+
+`inverted` lays the list out from the bottom, or from the right when horizontal, with the first item there and the header next to it. As in React Native, offsets, `onScroll`, `onEndReached` and the scroll methods are measured from that end, so `onEndReached` fires near the top and `scrollToEnd()` scrolls to the top. The list starts at the first item and stays there as items are added before it, so a chat passes its messages newest first. Scrolled away from the first item, what it shows stays in place as items are added on either side.
 
 #### `SectionList`
 

@@ -75,6 +75,8 @@ interface TextInputProps extends ElementProps<native.TextInput, native.StyleShee
   returnKeyType?: native.TextInput.ReturnKeyType | null
   autoCapitalize?: native.TextInput.AutoCapitalize | null
   autoCorrect?: boolean
+  /** Whether the platform draws its focus indicator around it. Defaults to `true`. */
+  focusRing?: boolean
   /** Read when the input is made. Changing it afterwards is an error; key the element instead. */
   multiline?: boolean
   /** Read when the input is made. Changing it afterwards is an error; key the element instead. */
@@ -92,6 +94,12 @@ interface ScrollViewProps extends ElementProps<native.ScrollView, native.StyleSh
   horizontal?: boolean
   /** The style of the box the children are laid out in, rather than of the viewport. */
   contentStyle?: StyleProp<native.StyleSheet.ViewStyle>
+  /**
+   * Where the view starts and its offset is measured from. Defaults to `'start'`. At either, a
+   * view at offset zero stays there as its content changes, and one scrolled away keeps what it
+   * shows in place.
+   */
+  scrollOrigin?: native.ScrollView.ScrollOrigin | null
   /** Called with the offset the view scrolled to. */
   onScroll?: (offset: Point) => void
   children?: ReactNode
@@ -109,6 +117,8 @@ interface WebViewProps extends ElementProps<native.WebView, native.StyleSheet.Vi
 interface SwitchProps extends ElementProps<native.Switch, native.StyleSheet.ControlStyle> {
   value?: boolean
   enabled?: boolean
+  /** Whether the platform draws its focus indicator around it. Defaults to `true`. */
+  focusRing?: boolean
   onChange?: (value: boolean) => void
 }
 
@@ -162,6 +172,12 @@ interface ListHandle {
 
 interface ListProps {
   horizontal?: boolean
+  /**
+   * Lay the items out from the bottom, or the right when horizontal, with the first item there and
+   * the header beside it. Offsets, `onScroll`, `onEndReached` and the scroll methods are measured
+   * from that end, so the end of the list is at the top. Defaults to `false`.
+   */
+  inverted?: boolean
   /** How many items to render before anything has been laid out. Defaults to `10`. */
   initialNumToRender?: number
   /** How many viewports of items to keep rendered, centred on the visible one. Defaults to `3`. */
@@ -346,6 +362,7 @@ declare namespace render {
 
   export const StyleSheet: typeof native.StyleSheet
   export const Alert: typeof native.Alert
+  export const Application: typeof native.Application
   export const Appearance: typeof native.Appearance
   export const Clipboard: typeof native.Clipboard
   export const Dimensions: typeof native.Dimensions

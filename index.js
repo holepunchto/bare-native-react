@@ -113,6 +113,7 @@ exports.ErrorBoundary = ErrorBoundary
 
 exports.StyleSheet = bare.StyleSheet
 exports.Alert = bare.Alert
+exports.Application = bare.Application
 exports.Appearance = bare.Appearance
 exports.Clipboard = bare.Clipboard
 exports.Dimensions = bare.Dimensions
