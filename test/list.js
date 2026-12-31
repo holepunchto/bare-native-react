@@ -133,3 +133,33 @@ test('an inverted list scrolled away from its first item keeps what it shows as 
 
   near(t, bottom(next.nodes.get('5')), before)
 })
+
+test('a custom layout follows changing row heights as the list shrinks and grows', async (t) => {
+  const ref = createRef()
+
+  function sized(count, height) {
+    return h(FlatList, {
+      ref,
+      style: { height: 200 },
+      data: Array.from({ length: count }, (_, i) => height + (i % 2) * 10),
+      getItemLayout: (data, index) => ({ length: data[index] }),
+      renderItem: ({ item }) => h(View, { style: { height: item } })
+    })
+  }
+
+  await mount(t, sized(40, 50))
+
+  const content = ref.current.view.content
+
+  near(t, content.measure(), { height: 2200 })
+
+  await update(sized(20, 40))
+  await settle(() => content.measure().height === 900)
+
+  near(t, content.measure(), { height: 900 })
+
+  await update(sized(60, 30))
+  await settle(() => content.measure().height === 2100)
+
+  near(t, content.measure(), { height: 2100 })
+})
